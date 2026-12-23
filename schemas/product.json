@@ -275,6 +275,13 @@
         "null"
       ],
       "pattern": "^oc_[0-9a-f]{12}$"
+    },
+    "not_a_product": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 10
     }
   }
 }

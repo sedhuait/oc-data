@@ -58,6 +58,10 @@ export interface ProductRecord {
   sources: Source[];
   first_seen?: string | null;
   superseded_by?: string | null;
+  /** Set when the record was never a product (a help page read as a credit
+   *  card): the reason, in plain words. The record and its address stay, since
+   *  ids are never removed, but it belongs in no list, count or search. */
+  not_a_product?: string | null;
 }
 
 /* ---------- schemas on disk ---------- */
@@ -132,7 +136,7 @@ export function loadDomainSchemas(): Map<string, DomainSchema> {
 export const TOP_LEVEL_FIELDS = new Set<keyof ProductRecord | string>([
   "id", "slug", "name", "brand", "line", "domain", "category", "size", "identifiers",
   "attributes", "ingredients", "variants", "images", "urls", "status", "confidence",
-  "sources", "first_seen", "superseded_by",
+  "sources", "first_seen", "superseded_by", "not_a_product",
 ]);
 
 /* ---------- files ---------- */

@@ -105,6 +105,14 @@ export function validateRecord(
     else state.supersedes.push({ file, line, from: r.id ?? "", to: sup });
   }
 
+  // "Never a product" is a claim about the record, so it needs its reason, and
+  // it cannot sit beside a status that says the thing is on sale.
+  const nap = r.not_a_product;
+  if (nap !== undefined && nap !== null) {
+    if (typeof nap !== "string" || nap.trim().length < 10) E("E13", "not_a_product must say why, in a sentence");
+    if (r.status !== "discontinued") E("E13", `not_a_product needs "status":"discontinued", not "${r.status ?? "entry"}"`);
+  }
+
   const want = brandFileFor(r.domain, r.brand ?? "");
   if (want !== rel(file)) E("E4", `this record belongs in ${want}, not ${rel(file)}`);
 

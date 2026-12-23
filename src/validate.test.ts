@@ -224,6 +224,21 @@ describe("warnings", () => {
   });
 });
 
+describe("records that were never a product", () => {
+  const why = "Help page for blocking a card.";
+  test("E13 accepts a reason on a discontinued record", () => {
+    assert.deepEqual(codes(good({ status: "discontinued", not_a_product: why })), []);
+  });
+  test("E13 rejects a missing reason", () => {
+    assert.ok(codes(good({ status: "discontinued", not_a_product: "" })).includes("E13"));
+    assert.ok(codes(good({ status: "discontinued", not_a_product: true } as never)).includes("E13"));
+  });
+  test("E13 rejects one that is still marked as on sale", () => {
+    assert.ok(codes(good({ not_a_product: why })).includes("E13"));
+    assert.ok(codes(good({ status: "candidate", not_a_product: why })).includes("E13"));
+  });
+});
+
 describe("formatter", () => {
   test("a path filter confines formatAll to that subtree", () => {
     // Several crawlers write this tree at once. A repo-wide rewrite launched
