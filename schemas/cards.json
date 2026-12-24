@@ -40,6 +40,7 @@
         "joining_fee_inr",
         "annual_fee_inr",
         "fee_waiver_spend_inr",
+        "low_spend_fee",
         "addon_card_fee_inr",
         "forex_markup_pct",
         "cash_advance_fee",
@@ -105,6 +106,7 @@
         "joining_fee_inr",
         "annual_fee_inr",
         "fee_waiver_spend_inr",
+        "low_spend_fee",
         "addon_card_fee_inr",
         "forex_markup_pct",
         "cash_advance_fee",
@@ -186,6 +188,12 @@
       "group": "fees",
       "note": "The annual spend that gets the annual fee waived. It is the number that decides whether the card is effectively free for you; spends such as rent, fuel or wallet loads are often excluded from counting toward it.",
       "unit": "₹"
+    },
+    "low_spend_fee": {
+      "type": "string",
+      "label": "Fee for low spending",
+      "group": "fees",
+      "note": "A yearly charge that applies only if you spend less than a set amount on the card. A card with no annual fee can still have one."
     },
     "interest_rate_monthly_pct": {
       "type": "number",
