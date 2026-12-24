@@ -11,7 +11,7 @@ import json, os, re, sys, time, socket, urllib.request, urllib.parse, urllib.rob
 from collections import OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "opencatalogue-bot/0.1 (+https://opencatalogue.in/about; open product data)"
+UA = "opencatalogue-bot/0.1 (+https://opencatalog.in/methodology/; open product data)"
 socket.setdefaulttimeout(20)
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 
