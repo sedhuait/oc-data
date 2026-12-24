@@ -88,6 +88,13 @@ describe("category schemas", () => {
     const r = good({ category: "Sunscreen", attributes: { size: "50 ml" }, status: "candidate" });
     assert.deepEqual(codes(r), []);
   });
+  test("E6 lets an ETF go without a plan and option, and nothing else", () => {
+    const fund = (sub_category: string, amc = "Minimalist") =>
+      codes(good({ domain: "funds", category: "Other", attributes: { sub_category, ...(amc && { amc }) } as never })).includes("E6");
+    assert.equal(fund("Gold ETF"), false);
+    assert.equal(fund("Index Fund"), true);
+    assert.equal(fund("Gold ETF", ""), true);
+  });
   test("E7 rejects an undeclared attribute", () => {
     assert.ok(codes(good({ attributes: { size: "30 ml", vibe: "nice" } as never })).includes("E7"));
   });

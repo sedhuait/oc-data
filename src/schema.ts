@@ -108,11 +108,20 @@ export interface CategorySpec {
   spec?: string[];
 }
 
+/** Required facts that do not exist for some records: an ETF has no plan or
+ *  option, so lacking them is not a gap. Only ever relaxes `required`. */
+export interface NotApplicable {
+  when: { field: string; values: string[] };
+  fields: string[];
+  why: string;
+}
+
 export interface DomainSchema {
   domain: string;
   label: string;
   categories: Record<string, CategorySpec>;
   fields: Record<string, FieldSpec>;
+  not_applicable?: NotApplicable[];
   sanity?: Record<string, unknown>;
   /** Spec-sheet sections in display order. */
   groups?: { id: string; label: string }[];
@@ -120,6 +129,14 @@ export interface DomainSchema {
    *  they are live, derived, or editorial. Enforced by schemas.test.ts. */
   not_in_this_repo?: string[];
   note?: string;
+}
+
+/** The facts this record must carry: its category's, less any that cannot exist for it. */
+export function requiredFor(ds: DomainSchema, cs: CategorySpec | undefined, attrs: Record<string, unknown>): string[] {
+  const skip = (ds.not_applicable ?? [])
+    .filter((n) => n.when.values.includes(attrs[n.when.field] as string))
+    .flatMap((n) => n.fields);
+  return (cs?.required ?? []).filter((k) => !skip.includes(k));
 }
 
 export function loadDomainSchemas(): Map<string, DomainSchema> {

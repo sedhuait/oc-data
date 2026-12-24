@@ -2,6 +2,25 @@
  "domain": "funds",
  "label": "Mutual funds",
  "note": "Facts only. NAV, AUM, returns and expense ratio move — they live in the service, not this repo. What is here is scheme identity: who runs it, what it invests in, which plan and option, and its ISIN.",
+ "not_applicable": [
+  {
+   "when": {
+    "field": "sub_category",
+    "values": [
+     "Equity ETF",
+     "Debt ETF",
+     "Gold ETF",
+     "Silver ETF",
+     "ETF — other"
+    ]
+   },
+   "fields": [
+    "plan",
+    "option"
+   ],
+   "why": "An ETF is one unit bought on an exchange. It has no Direct or Regular plan, and most state no option."
+  }
+ ],
  "categories": {
   "_default": {
    "required": [

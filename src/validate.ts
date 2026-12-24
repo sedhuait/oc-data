@@ -1,7 +1,7 @@
 import {
   ROOT, TOP_LEVEL_FIELDS, brandFileFor, gtinValid, loadDomainSchemas, norm,
   productFiles, readRecords, rel, IDENTIFIER_KEYS,
-  type AttrValue, type DomainSchema, type FieldSpec, type ProductRecord,
+  type AttrValue, type DomainSchema, type FieldSpec, type ProductRecord, requiredFor,
 } from "./schema.ts";
 
 export interface Finding { file: string; line: number; code: string; message: string }
@@ -129,7 +129,7 @@ export function validateRecord(
     for (const m of checkAttribute(k, spec, v)) E("E7", m);
   }
 
-  const missing = (cs.required ?? []).filter((k) => {
+  const missing = requiredFor(ds, cs, attrs).filter((k) => {
     const v = attrs[k];
     return v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0);
   });

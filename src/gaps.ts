@@ -15,7 +15,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   ROOT, loadDomainSchemas, productFiles, readRecords,
-  type ProductRecord,
+  type ProductRecord, requiredFor,
 } from "./schema.ts";
 
 interface Gap { domain: string; category: string; field: string; count: number; brands: Map<string, number> }
@@ -45,7 +45,7 @@ function collect() {
       if ((r.status ?? "entry") !== "candidate") continue;
       const ds = schemas.get(r.domain);
       const cs = ds?.categories[r.category] ?? ds?.categories["_default"];
-      for (const field of cs?.required ?? []) {
+      for (const field of ds ? requiredFor(ds, cs, r.attributes ?? {}) : []) {
         const v = r.attributes?.[field];
         if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length)) continue;
         const key = `${r.domain}|${r.category}|${field}`;
